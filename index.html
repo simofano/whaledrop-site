@@ -153,6 +153,14 @@
   .shots { display: flex; gap: 1rem; overflow-x: auto; padding: .5rem .25rem 1.25rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
   .shots figure { margin: 0; flex: 0 0 auto; width: clamp(11rem, 22vw, 15rem); scroll-snap-align: start; }
   .shots img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 16px 34px rgba(15,34,56,.22); }
+
+  /* Pro: stessa griglia delle funzioni su un fondo appena colorato, con la prova in fondo */
+  #pro { background: var(--soft); }
+  /* Quattro schede: mai tre più una da sola. Una colonna sul telefono, poi due per due, poi in fila. */
+  #pro .features { grid-template-columns: 1fr; }
+  @media (min-width: 600px) { #pro .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { #pro .features { grid-template-columns: repeat(4, 1fr); } }
+  #pro p.trial { margin: 1.6rem 0 0; font-weight: 600; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -193,7 +201,7 @@
     <div class="wrap">
       <div><b>1</b><span data-i18n="band.1">tap per registrare</span></div>
       <div><b>12</b><span data-i18n="band.2">bevande</span></div>
-      <div><b>5</b><span data-i18n="band.3">lingue</span></div>
+      <div><b>23</b><span data-i18n="band.3">lingue</span></div>
       <div><b data-i18n="band.4n">10K+</b><span data-i18n="band.4">download</span></div>
     </div>
   </div>
@@ -203,13 +211,27 @@
       <h2 data-i18n="features.title">Cosa fa</h2>
       <p class="sub" data-i18n="features.sub">Tutto quello che serve, in modo semplice e veloce.</p>
       <div class="features">
-        <div class="feature"><div class="ico">🔔</div><h3 data-i18n="f1.t">Promemoria che non disturbano</h3><p data-i18n="f1.p">Un avviso a intervalli regolari, con fascia silenziosa e pulsanti rapidi per registrare senza aprire l'app.</p></div>
+        <div class="feature"><div class="ico">🔔</div><h3 data-i18n="f1.t">Promemoria che non disturbano</h3><p data-i18n="f1.p">Un avviso a intervalli regolari, con fascia silenziosa e i pulsanti BEVI e Silenzia. Con il Pro scegli tu i pulsanti e registri senza aprire l'app.</p></div>
         <div class="feature"><div class="ico">💧</div><h3 data-i18n="f2.t">Registrazione in un tap</h3><p data-i18n="f2.p">Con i tuoi preferiti registri con un singolo tap, oppure puoi usare BEVI, che ti suggerisce la quantità in base al tipo di bevanda.</p></div>
-        <div class="feature"><div class="ico">🎯</div><h3 data-i18n="f3.t">Un obiettivo calcolato su di te</h3><p data-i18n="f3.p">Il fabbisogno base viene calcolato in base a sesso, età, altezza, peso, stile di vita e dieta. Ogni giorno puoi adattare il tuo obiettivo a temperatura, attività e dieta.</p></div>
+        <div class="feature"><div class="ico">🎯</div><h3 data-i18n="f3.t">Un obiettivo calcolato su di te</h3><p data-i18n="f3.p">Il fabbisogno base viene calcolato in base a sesso, età, peso, stile di vita e dieta. Ogni giorno puoi adattare il tuo obiettivo a temperatura, attività e dieta.</p></div>
         <div class="feature"><div class="ico">🍵</div><h3 data-i18n="f4.t">Non solo acqua</h3><p data-i18n="f4.p">Puoi registrare solo acqua, ma se preferisci sono disponibili anche tè, caffè, latte, succhi, bibite e alcolici, ciascuno con il suo peso reale sull'idratazione.</p></div>
         <div class="feature"><div class="ico">📊</div><h3 data-i18n="f5.t">Statistiche e traguardi</h3><p data-i18n="f5.p">Giorno, settimana e mese, ripartizione per bevanda, giorni di fila con l'obiettivo raggiunto e traguardi da sbloccare.</p></div>
         <div class="feature"><div class="ico">📱</div><h3 data-i18n="f6.t">Widget sulla Home</h3><p data-i18n="f6.p">L'anello del giorno sempre sotto gli occhi, senza aprire l'app: ti mostra quanto dovresti aver bevuto fino a quell'ora e dove sei adesso. Con il Pro aggiungi i pulsanti per registrare al volo dalla Home.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <div class="wrap">
+      <h2 data-i18n="pro.title">Whale Drop Pro</h2>
+      <p class="sub" data-i18n="pro.sub">Più smart, meno tap: scorciatoie per registrare senza nemmeno aprire l'app. Si paga una volta sola, niente abbonamento.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">📲</div><h3 data-i18n="pro.f1.t">Widget con pulsanti</h3><p data-i18n="pro.f1.p">Fino a tre pulsanti sulla Home: ognuno registra la sua bevuta al volo.</p></div>
+        <div class="feature"><div class="ico">🛎️</div><h3 data-i18n="pro.f2.t">Notifiche su misura</h3><p data-i18n="pro.f2.p">Scegli tu i pulsanti del promemoria e registri direttamente dalla notifica.</p></div>
+        <div class="feature"><div class="ico">🏷️</div><h3 data-i18n="pro.f3.t">Tag NFC</h3><p data-i18n="pro.f3.p">Scrivi una bevuta su un adesivo NFC, attaccalo alla borraccia e avvicina il telefono: fatto. Serve un telefono con NFC.</p></div>
+        <div class="feature"><div class="ico">❤️</div><h3 data-i18n="pro.f4.t">Health Connect</h3><p data-i18n="pro.f4.p">I tuoi allenamenti alzano da soli l'obiettivo del giorno, e le bevute possono arrivare alle altre app di salute che usi.</p></div>
+      </div>
+      <p class="trial" data-i18n="pro.trial">Provalo gratis per 3 giorni, senza registrarti e senza carta di credito.</p>
     </div>
   </section>
 
@@ -224,6 +246,7 @@
           <figure><img src="/img/shots/it/5.webp" width="540" height="1080" alt="" loading="lazy"></figure>
           <figure><img src="/img/shots/it/6.webp" width="540" height="1080" alt="" loading="lazy"></figure>
           <figure><img src="/img/shots/it/7.webp" width="540" height="1080" alt="" loading="lazy"></figure>
+          <figure><img src="/img/shots/it/8.webp" width="540" height="1080" alt="" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -272,12 +295,18 @@
       "hero.qr": "Inquadra con il telefono per installarla",
       "band.1": "tap per registrare", "band.2": "bevande", "band.3": "lingue", "band.4n": "10K+", "band.4": "download",
       "features.title": "Cosa fa", "features.sub": "Tutto quello che serve, in modo semplice e veloce.",
-      "f1.t": "Promemoria che non disturbano", "f1.p": "Un avviso a intervalli regolari, con fascia silenziosa e pulsanti rapidi per registrare senza aprire l'app.",
+      "f1.t": "Promemoria che non disturbano", "f1.p": "Un avviso a intervalli regolari, con fascia silenziosa e i pulsanti BEVI e Silenzia. Con il Pro scegli tu i pulsanti e registri senza aprire l'app.",
       "f2.t": "Registrazione in un tap", "f2.p": "Con i tuoi preferiti registri con un singolo tap, oppure puoi usare BEVI, che ti suggerisce la quantità in base al tipo di bevanda.",
-      "f3.t": "Un obiettivo calcolato su di te", "f3.p": "Il fabbisogno base viene calcolato in base a sesso, età, altezza, peso, stile di vita e dieta. Ogni giorno puoi adattare il tuo obiettivo a temperatura, attività e dieta.",
+      "f3.t": "Un obiettivo calcolato su di te", "f3.p": "Il fabbisogno base viene calcolato in base a sesso, età, peso, stile di vita e dieta. Ogni giorno puoi adattare il tuo obiettivo a temperatura, attività e dieta.",
       "f4.t": "Non solo acqua", "f4.p": "Puoi registrare solo acqua, ma se preferisci sono disponibili anche tè, caffè, latte, succhi, bibite e alcolici, ciascuno con il suo peso reale sull'idratazione.",
       "f5.t": "Statistiche e traguardi", "f5.p": "Giorno, settimana e mese, ripartizione per bevanda, giorni di fila con l'obiettivo raggiunto e traguardi da sbloccare.",
       "f6.t": "Widget sulla Home", "f6.p": "L'anello del giorno sempre sotto gli occhi, senza aprire l'app: ti mostra quanto dovresti aver bevuto fino a quell'ora e dove sei adesso. Con il Pro aggiungi i pulsanti per registrare al volo dalla Home.",
+      "pro.title": "Whale Drop Pro", "pro.sub": "Più smart, meno tap: scorciatoie per registrare senza nemmeno aprire l'app. Si paga una volta sola, niente abbonamento.",
+      "pro.f1.t": "Widget con pulsanti", "pro.f1.p": "Fino a tre pulsanti sulla Home: ognuno registra la sua bevuta al volo.",
+      "pro.f2.t": "Notifiche su misura", "pro.f2.p": "Scegli tu i pulsanti del promemoria e registri direttamente dalla notifica.",
+      "pro.f3.t": "Tag NFC", "pro.f3.p": "Scrivi una bevuta su un adesivo NFC, attaccalo alla borraccia e avvicina il telefono: fatto. Serve un telefono con NFC.",
+      "pro.f4.t": "Health Connect", "pro.f4.p": "I tuoi allenamenti alzano da soli l'obiettivo del giorno, e le bevute possono arrivare alle altre app di salute che usi.",
+      "pro.trial": "Provalo gratis per 3 giorni, senza registrarti e senza carta di credito.",
       "shots.title": "Schermate", 
       "gallery.c2": "Ti raggiunge anche in palestra.", "gallery.c3": "Whale Drop, la compagna di allenamento.",
       "privacy.t": "I tuoi dati restano sul telefono",
@@ -294,12 +323,18 @@
       "hero.qr": "Scan with your phone to install it",
       "band.1": "tap to log", "band.2": "drinks", "band.3": "languages", "band.4n": "10K+", "band.4": "downloads",
       "features.title": "What it does", "features.sub": "Everything you need, simply and quickly.",
-      "f1.t": "Reminders that don't nag", "f1.p": "A nudge at regular intervals, with quiet hours and quick buttons to log without opening the app.",
+      "f1.t": "Reminders that don't nag", "f1.p": "A nudge at regular intervals, with quiet hours and DRINK and Mute buttons. With Pro you pick the buttons and log without opening the app.",
       "f2.t": "Log in one tap", "f2.p": "With your favourites you log in a single tap, or you can use DRINK, which suggests the amount based on the type of drink.",
-      "f3.t": "A goal computed for you", "f3.p": "The base need is calculated from sex, age, height, weight, lifestyle and diet. Every day you can adjust your goal to temperature, activity and diet.",
+      "f3.t": "A goal computed for you", "f3.p": "The base need is calculated from sex, age, weight, lifestyle and diet. Every day you can adjust your goal to temperature, activity and diet.",
       "f4.t": "Not just water", "f4.p": "You can log water only, but if you prefer there are also tea, coffee, milk, juice, soft drinks and alcohol, each with its real weight on hydration.",
       "f5.t": "Stats and achievements", "f5.p": "Day, week and month, breakdown by drink, days in a row on target and badges to unlock.",
       "f6.t": "Home screen widget", "f6.p": "Today's ring always in sight, without opening the app: it shows how much you should have drunk by that hour and where you are now. With Pro you add buttons to log a drink right from your home screen.",
+      "pro.title": "Whale Drop Pro", "pro.sub": "Smarter, fewer taps: shortcuts to log without even opening the app. Pay once, no subscription.",
+      "pro.f1.t": "Widgets with buttons", "pro.f1.p": "Up to three buttons on your home screen, each one logs its drink on the spot.",
+      "pro.f2.t": "Your own notification buttons", "pro.f2.p": "Choose what the reminder offers and log right from the notification.",
+      "pro.f3.t": "NFC tags", "pro.f3.p": "Save a drink to an NFC sticker, put it on your bottle and tap your phone on it. Done. Requires a phone with NFC.",
+      "pro.f4.t": "Health Connect", "pro.f4.p": "Your workouts raise the day's goal on their own, and your drinks can flow to the other health apps you use.",
+      "pro.trial": "Try it free for 3 days, with no sign-up and no credit card.",
       "shots.title": "Screens", 
       "gallery.c2": "It reaches you at the gym too.", "gallery.c3": "Whale Drop, your training partner.",
       "privacy.t": "Your data stays on your phone",
@@ -316,12 +351,18 @@
       "hero.qr": "Mit dem Handy scannen und installieren",
       "band.1": "Tippen zum Eintragen", "band.2": "Getränke", "band.3": "Sprachen", "band.4n": "10.000+", "band.4": "Downloads",
       "features.title": "Was sie kann", "features.sub": "Alles, was du brauchst, einfach und schnell.",
-      "f1.t": "Erinnerungen, die nicht nerven", "f1.p": "Ein Hinweis in regelmäßigen Abständen, mit Ruhezeiten und Schnelltasten zum Eintragen, ohne die App zu öffnen.",
+      "f1.t": "Erinnerungen, die nicht nerven", "f1.p": "Ein Hinweis in regelmäßigen Abständen, mit Ruhezeiten und den Tasten TRINK und Stumm. Mit Pro wählst du die Tasten selbst und trägst ein, ohne die App zu öffnen.",
       "f2.t": "Eintragen mit einem Tippen", "f2.p": "Mit deinen Favoriten trägst du mit einem einzigen Tippen ein, oder du nutzt TRINK, das dir die Menge je nach Getränkeart vorschlägt.",
-      "f3.t": "Ein Ziel, berechnet für dich", "f3.p": "Der Grundbedarf wird aus Geschlecht, Alter, Größe, Gewicht, Lebensstil und Ernährung berechnet. Jeden Tag kannst du dein Ziel an Temperatur, Aktivität und Ernährung anpassen.",
+      "f3.t": "Ein Ziel, berechnet für dich", "f3.p": "Der Grundbedarf wird aus Geschlecht, Alter, Gewicht, Lebensstil und Ernährung berechnet. Jeden Tag kannst du dein Ziel an Temperatur, Aktivität und Ernährung anpassen.",
       "f4.t": "Nicht nur Wasser", "f4.p": "Du kannst nur Wasser eintragen, aber wenn du magst, gibt es auch Tee, Kaffee, Milch, Saft, Softdrinks und Alkohol, jedes mit seinem echten Gewicht für die Hydration.",
       "f5.t": "Statistiken und Erfolge", "f5.p": "Tag, Woche und Monat, Aufteilung nach Getränk, Tage in Folge am Ziel und Abzeichen zum Freischalten.",
       "f6.t": "Widget auf dem Homescreen", "f6.p": "Der Ring des Tages immer im Blick, ohne die App zu öffnen: Er zeigt dir, wie viel du bis zu dieser Uhrzeit getrunken haben solltest und wo du gerade stehst. Mit Pro kommen Tasten dazu, mit denen du direkt vom Homescreen aus einträgst.",
+      "pro.title": "Whale Drop Pro", "pro.sub": "Smarter, weniger Tippen: Abkürzungen, um einzutragen, ohne die App überhaupt zu öffnen. Einmal zahlen, kein Abo.",
+      "pro.f1.t": "Widgets mit Tasten", "pro.f1.p": "Bis zu drei Tasten auf dem Homescreen, jede trägt ihr Getränk sofort ein.",
+      "pro.f2.t": "Benachrichtigungen nach Maß", "pro.f2.p": "Du wählst die Tasten der Erinnerung und trägst direkt aus der Benachrichtigung ein.",
+      "pro.f3.t": "NFC-Tags", "pro.f3.p": "Schreibe ein Getränk auf einen NFC-Aufkleber, klebe ihn auf deine Flasche und halte das Handy daran: fertig. Du brauchst ein Handy mit NFC.",
+      "pro.f4.t": "Health Connect", "pro.f4.p": "Deine Workouts erhöhen das Tagesziel von selbst, und deine Getränke können an die anderen Gesundheits-Apps gehen, die du nutzt.",
+      "pro.trial": "Teste es 3 Tage kostenlos, ohne Registrierung und ohne Kreditkarte.",
       "shots.title": "Bildschirme", 
       "gallery.c2": "Erreicht dich auch im Fitnessstudio.", "gallery.c3": "Whale Drop, dein Trainingspartner.",
       "privacy.t": "Deine Daten bleiben auf dem Telefon",
@@ -338,12 +379,18 @@
       "hero.qr": "Scanne avec ton téléphone pour l'installer",
       "band.1": "touche pour enregistrer", "band.2": "boissons", "band.3": "langues", "band.4n": "10&nbsp;k+", "band.4": "téléchargements",
       "features.title": "Ce qu'elle fait", "features.sub": "Tout ce qu'il faut, simplement et rapidement.",
-      "f1.t": "Des rappels qui ne dérangent pas", "f1.p": "Un rappel à intervalles réguliers, avec plage silencieuse et boutons rapides pour enregistrer sans ouvrir l'app.",
+      "f1.t": "Des rappels qui ne dérangent pas", "f1.p": "Un rappel à intervalles réguliers, avec plage silencieuse et les boutons BOIS et Silence. Avec Pro, tu choisis les boutons et tu enregistres sans ouvrir l'app.",
       "f2.t": "Enregistrer en une touche", "f2.p": "Avec tes favoris, tu enregistres en une seule touche, ou tu peux utiliser BOIS, qui te suggère la quantité selon le type de boisson.",
-      "f3.t": "Un objectif calculé pour toi", "f3.p": "Le besoin de base est calculé à partir du sexe, de l'âge, de la taille, du poids, du mode de vie et de l'alimentation. Chaque jour, tu peux adapter ton objectif à la température, à l'activité et à l'alimentation.",
+      "f3.t": "Un objectif calculé pour toi", "f3.p": "Le besoin de base est calculé à partir du sexe, de l'âge, du poids, du mode de vie et de l'alimentation. Chaque jour, tu peux adapter ton objectif à la température, à l'activité et à l'alimentation.",
       "f4.t": "Pas seulement de l'eau", "f4.p": "Tu peux n'enregistrer que de l'eau, mais si tu préfères il y a aussi le thé, le café, le lait, les jus, les sodas et l'alcool, chacun avec son vrai poids sur l'hydratation.",
       "f5.t": "Statistiques et trophées", "f5.p": "Jour, semaine et mois, répartition par boisson, jours d'affilée à l'objectif et badges à débloquer.",
       "f6.t": "Widget sur l'écran d'accueil", "f6.p": "L'anneau du jour toujours sous les yeux, sans ouvrir l'app : il te montre combien tu devrais avoir bu à cette heure et où tu en es. Avec Pro, tu ajoutes des boutons pour noter une boisson directement depuis l'écran d'accueil.",
+      "pro.title": "Whale Drop Pro", "pro.sub": "Plus malin, moins de touches : des raccourcis pour enregistrer sans même ouvrir l'app. Tu paies une seule fois, sans abonnement.",
+      "pro.f1.t": "Widgets avec boutons", "pro.f1.p": "Jusqu'à trois boutons sur l'écran d'accueil, chacun enregistre sa boisson d'un seul geste.",
+      "pro.f2.t": "Notifications sur mesure", "pro.f2.p": "Tu choisis les boutons du rappel et tu enregistres directement depuis la notification.",
+      "pro.f3.t": "Tags NFC", "pro.f3.p": "Écris une boisson sur un autocollant NFC, colle-le sur ta gourde et approche ton téléphone : c'est fait. Il faut un téléphone avec NFC.",
+      "pro.f4.t": "Health Connect", "pro.f4.p": "Tes entraînements augmentent tout seuls l'objectif du jour, et tes boissons peuvent arriver dans les autres applis de santé que tu utilises.",
+      "pro.trial": "Essaie-le gratuitement pendant 3 jours, sans inscription et sans carte bancaire.",
       "shots.title": "Écrans", 
       "gallery.c2": "Il te suit jusqu'à la salle.", "gallery.c3": "Whale Drop, ta partenaire d'entraînement.",
       "privacy.t": "Tes données restent sur ton téléphone",
@@ -360,12 +407,18 @@
       "hero.qr": "Escanea con el móvil para instalarla",
       "band.1": "toque para registrar", "band.2": "bebidas", "band.3": "idiomas", "band.4n": "10&nbsp;mil+", "band.4": "descargas",
       "features.title": "Qué hace", "features.sub": "Todo lo que necesitas, de forma sencilla y rápida.",
-      "f1.t": "Recordatorios que no molestan", "f1.p": "Un aviso a intervalos regulares, con franja silenciosa y botones rápidos para registrar sin abrir la app.",
+      "f1.t": "Recordatorios que no molestan", "f1.p": "Un aviso a intervalos regulares, con franja silenciosa y los botones BEBE y Silenciar. Con Pro eliges los botones y registras sin abrir la app.",
       "f2.t": "Registrar en un toque", "f2.p": "Con tus favoritos registras con un solo toque, o puedes usar BEBE, que te sugiere la cantidad según el tipo de bebida.",
-      "f3.t": "Un objetivo calculado para ti", "f3.p": "La necesidad base se calcula a partir de sexo, edad, altura, peso, estilo de vida y dieta. Cada día puedes adaptar tu objetivo a la temperatura, la actividad y la dieta.",
+      "f3.t": "Un objetivo calculado para ti", "f3.p": "La necesidad base se calcula a partir de sexo, edad, peso, estilo de vida y dieta. Cada día puedes adaptar tu objetivo a la temperatura, la actividad y la dieta.",
       "f4.t": "No solo agua", "f4.p": "Puedes registrar solo agua, pero si lo prefieres también están disponibles té, café, leche, zumos, refrescos y alcohol, cada uno con su peso real en la hidratación.",
       "f5.t": "Estadísticas y logros", "f5.p": "Día, semana y mes, reparto por bebida, días seguidos con el objetivo cumplido e insignias por desbloquear.",
       "f6.t": "Widget en la pantalla de inicio", "f6.p": "El anillo del día siempre a la vista, sin abrir la app: te muestra cuánto deberías haber bebido a esa hora y dónde estás ahora. Con Pro añades botones para registrar una bebida directamente desde la pantalla de inicio.",
+      "pro.title": "Whale Drop Pro", "pro.sub": "Más listo, menos toques: atajos para registrar sin ni siquiera abrir la app. Se paga una sola vez, sin suscripción.",
+      "pro.f1.t": "Widgets con botones", "pro.f1.p": "Hasta tres botones en la pantalla de inicio, cada uno registra su bebida al instante.",
+      "pro.f2.t": "Notificaciones a tu medida", "pro.f2.p": "Tú eliges los botones del recordatorio y registras directamente desde la notificación.",
+      "pro.f3.t": "Etiquetas NFC", "pro.f3.p": "Escribe una bebida en una pegatina NFC, pégala en tu botella y acerca el móvil: listo. Hace falta un móvil con NFC.",
+      "pro.f4.t": "Health Connect", "pro.f4.p": "Tus entrenamientos suben solos el objetivo del día, y tus bebidas pueden llegar a las otras apps de salud que usas.",
+      "pro.trial": "Pruébalo gratis 3 días, sin registrarte y sin tarjeta de crédito.",
       "shots.title": "Pantallas", 
       "gallery.c2": "Te alcanza también en el gimnasio.", "gallery.c3": "Whale Drop, tu compañera de entrenamiento.",
       "privacy.t": "Tus datos se quedan en el teléfono",
