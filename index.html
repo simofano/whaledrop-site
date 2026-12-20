@@ -35,7 +35,7 @@
 </script>
 <style>
   :root { color-scheme: light dark;
-    --ink:#0F2238; --muted:#5F7690; --accent:#3D96E8; --drop:#1DBCEE; --deep:#0B7FC2; --line:#D9E8F6;
+    --ink:#0F2238; --muted:#4F6680; --accent:#3D96E8; --drop:#1DBCEE; --deep:#0B7FC2; --line:#D9E8F6;
     --bg:#F5F9FD; --card:#fff; --soft:#E7F3FC;
   }
   @media (prefers-color-scheme: dark) {
@@ -48,7 +48,7 @@
   .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
 
   /* Testata fissa, trasparente sul video */
-  header { position: fixed; inset: 0 0 auto 0; z-index: 10; padding: .8rem 0; backdrop-filter: blur(10px); background: rgba(10,21,34,.35); }
+  header { position: fixed; inset: 0 0 auto 0; z-index: 10; padding: .8rem 0; backdrop-filter: blur(10px); background: rgba(10,21,34,.62); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; }
   .brand img { width: 34px; height: 34px; }
@@ -106,7 +106,7 @@
   section { padding: 4.5rem 0; }
   h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 0 0 .4rem; letter-spacing: -.02em; }
   p.sub { color: var(--muted); margin: 0 0 2.25rem; max-width: 40rem; font-size: 1.05rem; }
-  /* Le schermate non hanno sottotitolo: il titolo si prende lo spazio che dava il paragrafo. */
+  /* Le immagini dell'app non hanno sottotitolo: il titolo si prende lo spazio che dava il paragrafo. */
   #screens h2 { margin-bottom: 2rem; }
 
   /* Funzioni: griglia con card colorate */
@@ -152,18 +152,27 @@
     section { padding: 3rem 0; }
   }
 
-  /* Schermate: striscia scorrevole di telefoni */
+  /* Immagini dell'app: striscia scorrevole */
   .shots { display: flex; gap: 1rem; overflow-x: auto; padding: .5rem .25rem 1.25rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
   .shots figure { margin: 0; flex: 0 0 auto; width: clamp(11rem, 22vw, 15rem); scroll-snap-align: start; }
   .shots img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 16px 34px rgba(15,34,56,.22); }
 
   /* Pro: stessa griglia delle funzioni su un fondo appena colorato, con la prova in fondo */
   #pro { background: var(--soft); }
-  /* Quattro schede: mai tre più una da sola. Una colonna sul telefono, poi due per due, poi in fila. */
+  /* Cinque schede, mai una da sola con lo spazio vuoto accanto: una colonna sul telefono, poi due per
+     riga con l'ultima larga, poi tre sopra e due sotto. */
   #pro .features { grid-template-columns: 1fr; }
-  @media (min-width: 600px) { #pro .features { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { #pro .features { grid-template-columns: repeat(4, 1fr); } }
-  #pro p.trial { margin: 1.6rem 0 0; font-weight: 600; color: var(--accent); }
+  @media (min-width: 600px) {
+    #pro .features { grid-template-columns: repeat(6, 1fr); }
+    #pro .feature { grid-column: span 3; }
+    #pro .feature:last-child { grid-column: span 6; }
+  }
+  @media (min-width: 1000px) {
+    #pro .feature { grid-column: span 2; }
+    #pro .feature:nth-child(n+4) { grid-column: span 3; }
+  }
+  #pro p.trial { margin: 1.6rem 0 0; font-weight: 600; color: #1A66AE; }
+  @media (prefers-color-scheme: dark) { #pro p.trial { color: var(--accent); } }
 </style>
 </head>
 <body>
@@ -241,7 +250,7 @@
 
   <section id="screens">
     <div class="wrap">
-    <h2 data-i18n="shots.title">Schermate</h2>
+    <h2 data-i18n="shots.title">L'app in immagini</h2>
       <div class="shots">
           <figure><img src="/img/shots/it/1.webp" width="540" height="1080" alt="" loading="lazy"></figure>
           <figure><img src="/img/shots/it/2.webp" width="540" height="1080" alt="" loading="lazy"></figure>
@@ -312,7 +321,7 @@
       "pro.f4.t": "Health Connect", "pro.f4.p": "I tuoi allenamenti alzano da soli l'obiettivo del giorno, e le bevute possono arrivare alle altre app di salute che usi.",
       "pro.f5.t": "Orologio Wear OS", "pro.f5.p": "Registri una bevuta con un tocco dal riquadro, anche senza il telefono vicino, e vedi il progresso sul quadrante.",
       "pro.trial": "Provalo gratis per 3 giorni, senza registrarti e senza carta di credito.",
-      "shots.title": "Schermate", 
+      "shots.title": "L'app in immagini", 
       "gallery.c2": "Ti raggiunge anche in palestra.", "gallery.c3": "Whale Drop, la compagna di allenamento.",
       "privacy.t": "I tuoi dati restano sul telefono",
       "privacy.p": "La privacy prima di tutto: non salviamo né vendiamo i tuoi dati personali. Escono solo la richiesta meteo, se la attivi, e statistiche d'uso anonime.",
@@ -341,7 +350,7 @@
       "pro.f4.t": "Health Connect", "pro.f4.p": "Your workouts raise the day's goal on their own, and your drinks can flow to the other health apps you use.",
       "pro.f5.t": "Wear OS watch", "pro.f5.p": "Log a drink with one tap from the tile, even without your phone nearby, and see your progress on the watch face.",
       "pro.trial": "Try it free for 3 days, with no sign-up and no credit card.",
-      "shots.title": "Screens", 
+      "shots.title": "The app in pictures", 
       "gallery.c2": "It reaches you at the gym too.", "gallery.c3": "Whale Drop, your training partner.",
       "privacy.t": "Your data stays on your phone",
       "privacy.p": "Privacy comes first: we never store or sell your personal data. Only the weather request, if you turn it on, and anonymous usage statistics leave the phone.",
@@ -370,7 +379,7 @@
       "pro.f4.t": "Health Connect", "pro.f4.p": "Deine Workouts erhöhen das Tagesziel von selbst, und deine Getränke können an die anderen Gesundheits-Apps gehen, die du nutzt.",
       "pro.f5.t": "Wear-OS-Uhr", "pro.f5.p": "Trag ein Getränk mit einem Tippen über die Kachel ein, auch ohne Handy in der Nähe, und sieh deinen Fortschritt auf dem Zifferblatt.",
       "pro.trial": "Teste es 3 Tage kostenlos, ohne Registrierung und ohne Kreditkarte.",
-      "shots.title": "Bildschirme", 
+      "shots.title": "Die App in Bildern", 
       "gallery.c2": "Erreicht dich auch im Fitnessstudio.", "gallery.c3": "Whale Drop, dein Trainingspartner.",
       "privacy.t": "Deine Daten bleiben auf dem Telefon",
       "privacy.p": "Privatsphäre zuerst: Wir speichern und verkaufen deine persönlichen Daten nicht. Nur die Wetteranfrage, wenn du sie einschaltest, und anonyme Nutzungsstatistiken verlassen das Telefon.",
@@ -399,7 +408,7 @@
       "pro.f4.t": "Health Connect", "pro.f4.p": "Tes entraînements augmentent tout seuls l'objectif du jour, et tes boissons peuvent arriver dans les autres applis de santé que tu utilises.",
       "pro.f5.t": "Montre Wear OS", "pro.f5.p": "Enregistre une boisson d'un seul geste depuis la carte, même sans ton téléphone à côté, et vois ta progression sur le cadran.",
       "pro.trial": "Essaie-le gratuitement pendant 3 jours, sans inscription et sans carte bancaire.",
-      "shots.title": "Écrans", 
+      "shots.title": "L'appli en images", 
       "gallery.c2": "Il te suit jusqu'à la salle.", "gallery.c3": "Whale Drop, ta partenaire d'entraînement.",
       "privacy.t": "Tes données restent sur ton téléphone",
       "privacy.p": "La vie privée avant tout : nous ne conservons ni ne vendons tes données personnelles. Seules la requête météo, si tu l'actives, et des statistiques d'utilisation anonymes quittent le téléphone.",
@@ -428,7 +437,7 @@
       "pro.f4.t": "Health Connect", "pro.f4.p": "Tus entrenamientos suben solos el objetivo del día, y tus bebidas pueden llegar a las otras apps de salud que usas.",
       "pro.f5.t": "Reloj Wear OS", "pro.f5.p": "Registra una bebida con un toque desde la tarjeta, incluso sin el móvil cerca, y mira tu progreso en la esfera.",
       "pro.trial": "Pruébalo gratis 3 días, sin registrarte y sin tarjeta de crédito.",
-      "shots.title": "Pantallas", 
+      "shots.title": "La app en imágenes", 
       "gallery.c2": "Te alcanza también en el gimnasio.", "gallery.c3": "Whale Drop, tu compañera de entrenamiento.",
       "privacy.t": "Tus datos se quedan en el teléfono",
       "privacy.p": "La privacidad es lo primero: no guardamos ni vendemos tus datos personales. Solo salen del teléfono la petición del tiempo, si la activas, y estadísticas de uso anónimas.",
