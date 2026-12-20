@@ -34,12 +34,12 @@
   })();
 </script>
 <style>
-  :root {
+  :root { color-scheme: light dark;
     --ink:#0F2238; --muted:#5F7690; --accent:#3D96E8; --drop:#1DBCEE; --deep:#0B7FC2; --line:#D9E8F6;
     --bg:#F5F9FD; --card:#fff; --soft:#E7F3FC;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --ink:#EAF2FA; --muted:#93A9C0; --line:#22384F; --bg:#0A1522; --card:#132234; --soft:#17304A; }
+    :root { --ink:#EAF2FA; --muted:#93A9C0; --accent:#5BA9F0; --line:#22384F; --bg:#0A1522; --card:#132234; --soft:#17304A; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -98,10 +98,10 @@
   @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
 
   /* Fascia dei numeri */
-  .band { background: var(--deep); color: #fff; }
+  .band { background: #0A74B2; color: #fff; }
   .band .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; padding: 1.6rem 1.25rem; text-align: center; }
   .band b { display: block; font-size: 2rem; line-height: 1; letter-spacing: -.02em; }
-  .band span { font-size: .9rem; opacity: .9; }
+  .band span { font-size: .9rem; }
 
   section { padding: 4.5rem 0; }
   h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 0 0 .4rem; letter-spacing: -.02em; }
@@ -113,7 +113,9 @@
   .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.1rem; }
   .feature { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.5rem; overflow: hidden; transition: transform .2s, box-shadow .2s; }
   .feature:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(11,127,194,.14); }
-  .feature .ico { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, var(--drop), var(--deep)); color: #fff; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 1rem; box-shadow: 0 8px 18px rgba(11,127,194,.3); }
+  .feature .ico { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, var(--drop), var(--deep)); color: #fff; display: grid; place-items: center; margin-bottom: 1rem; box-shadow: 0 8px 18px rgba(11,127,194,.3); }
+  /* Icone piatte, le stesse dell'app. Health Connect usa il logo bianco ufficiale di Google. */
+  .feature .ico svg { width: 28px; height: 28px; fill: currentColor; display: block; }
   .feature h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
   .feature p { margin: 0; color: var(--muted); font-size: .97rem; }
 
@@ -133,10 +135,11 @@
   .privacy { background: var(--ink); color: #fff; }
   @media (prefers-color-scheme: dark) { .privacy { background: #060e18; } }
   .privacy .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center; padding: 3rem 1.25rem; }
-  .privacy .ico { font-size: 2.6rem; }
+  .privacy .ico svg { width: 44px; height: 44px; fill: currentColor; display: block; margin: 0 auto; }
   .privacy h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
   .privacy p { margin: 0; color: rgba(255,255,255,.75); }
-  .privacy a.btn { color: var(--ink); background: #fff; text-decoration: none; padding: .7rem 1.1rem; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+  /* Colore fisso: il bottone è bianco anche col tema scuro, dove --ink è quasi bianco. */
+  .privacy a.btn { color: #0F2238; background: #fff; text-decoration: none; padding: .7rem 1.1rem; border-radius: 999px; font-weight: 600; white-space: nowrap; }
   footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
   footer a { color: var(--muted); }
@@ -211,12 +214,12 @@
       <h2 data-i18n="features.title">Cosa fa</h2>
       <p class="sub" data-i18n="features.sub">Tutto quello che serve, in modo semplice e veloce.</p>
       <div class="features">
-        <div class="feature"><div class="ico">🔔</div><h3 data-i18n="f1.t">Promemoria che non disturbano</h3><p data-i18n="f1.p">Un avviso a intervalli regolari, con fascia silenziosa e i pulsanti Apri e Silenzia. Con il Pro scegli tu i pulsanti e registri senza aprire l'app.</p></div>
-        <div class="feature"><div class="ico">💧</div><h3 data-i18n="f2.t">Registrazione in un tap</h3><p data-i18n="f2.p">Con i tuoi preferiti registri con un singolo tap, oppure puoi usare BEVI, che ti suggerisce la quantità in base al tipo di bevanda.</p></div>
-        <div class="feature"><div class="ico">🎯</div><h3 data-i18n="f3.t">Un obiettivo calcolato su di te</h3><p data-i18n="f3.p">Il fabbisogno base viene calcolato in base a sesso, età, peso, stile di vita e dieta. Ogni giorno puoi adattare il tuo obiettivo a temperatura, attività e dieta.</p></div>
-        <div class="feature"><div class="ico">🍵</div><h3 data-i18n="f4.t">Non solo acqua</h3><p data-i18n="f4.p">Puoi registrare solo acqua, ma se preferisci sono disponibili anche tè, caffè, latte, succhi, bibite e alcolici, ciascuno con il suo peso reale sull'idratazione.</p></div>
-        <div class="feature"><div class="ico">📊</div><h3 data-i18n="f5.t">Statistiche e traguardi</h3><p data-i18n="f5.p">Settimana, mese e anno, ripartizione per bevanda, giorni di fila con l'obiettivo raggiunto e traguardi da sbloccare. Nel Diario rivedi ogni giorno.</p></div>
-        <div class="feature"><div class="ico">📱</div><h3 data-i18n="f6.t">Widget sulla Home</h3><p data-i18n="f6.p">L'anello del giorno sempre sotto gli occhi, senza aprire l'app: ti mostra quanto dovresti aver bevuto fino a quell'ora e dove sei adesso. Con il Pro aggiungi i pulsanti per registrare al volo dalla Home.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div><h3 data-i18n="f1.t">Promemoria che non disturbano</h3><p data-i18n="f1.p">Un avviso a intervalli regolari, con fascia silenziosa e i pulsanti Apri e Silenzia. Con il Pro scegli tu i pulsanti e registri senza aprire l'app.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></div><h3 data-i18n="f2.t">Registrazione in un tap</h3><p data-i18n="f2.p">Con i tuoi preferiti registri con un singolo tap, oppure puoi usare BEVI, che ti suggerisce la quantità in base al tipo di bevanda.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2c-5.33,4.55-8,8.48-8,11.8c0,4.98,3.8,8.2,8,8.2s8-3.22,8-8.2C20,10.48,17.33,6.55,12,2z M7.83,14 c0.37,0,0.67,0.26,0.74,0.62c0.41,2.22,2.28,2.98,3.64,2.87c0.43-0.02,0.79,0.32,0.79,0.75c0,0.4-0.32,0.73-0.72,0.75 c-2.13,0.13-4.62-1.09-5.19-4.12C7.01,14.42,7.37,14,7.83,14z"/></svg></div><h3 data-i18n="f3.t">Un obiettivo calcolato su di te</h3><p data-i18n="f3.p">Il fabbisogno base viene calcolato in base a sesso, età, peso, stile di vita e dieta. Ogni giorno puoi adattare il tuo obiettivo a temperatura, attività e dieta.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l2.01 18.23C5.13 21.23 5.97 22 7 22h10c1.03 0 1.87-.77 1.99-1.77L21 2H3zm9 17c-1.66 0-3-1.34-3-3 0-2 3-5.4 3-5.4s3 3.4 3 5.4c0 1.66-1.34 3-3 3zm6.33-11H5.67l-.44-4h13.53l-.43 4z"/></svg></div><h3 data-i18n="f4.t">Non solo acqua</h3><p data-i18n="f4.p">Puoi registrare solo acqua, ma se preferisci sono disponibili anche tè, caffè, latte, succhi, bibite e alcolici, ciascuno con il suo peso reale sull'idratazione.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19v-5.5M12 19V8.5M18 19V5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></div><h3 data-i18n="f5.t">Statistiche e traguardi</h3><p data-i18n="f5.p">Settimana, mese e anno, ripartizione per bevanda, giorni di fila con l'obiettivo raggiunto e traguardi da sbloccare. Nel Diario rivedi ogni giorno.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.08V2c-5 .5-9 4.81-9 10s4 9.5 9 10v-3.08c-3-.48-6-3.4-6-6.92s3-6.44 6-6.92zM18.97 11H22c-.47-5-4-8.53-9-9v3.08C16 5.51 18.54 8 18.97 11zM13 18.92V22c5-.47 8.53-4 9-9h-3.03c-.43 3-2.97 5.49-5.97 5.92z"/></svg></div><h3 data-i18n="f6.t">Widget sulla Home</h3><p data-i18n="f6.p">L'anello del giorno sempre sotto gli occhi, senza aprire l'app: ti mostra quanto dovresti aver bevuto fino a quell'ora e dove sei adesso. Con il Pro aggiungi i pulsanti per registrare al volo dalla Home.</p></div>
       </div>
     </div>
   </section>
@@ -226,11 +229,11 @@
       <h2 data-i18n="pro.title">Whale Drop Pro</h2>
       <p class="sub" data-i18n="pro.sub">Più smart, meno tap: scorciatoie per registrare senza nemmeno aprire l'app. Si paga una volta sola, niente abbonamento.</p>
       <div class="features">
-        <div class="feature"><div class="ico">📲</div><h3 data-i18n="pro.f1.t">Widget con pulsanti</h3><p data-i18n="pro.f1.p">Fino a tre pulsanti sulla Home: ognuno registra la sua bevuta al volo.</p></div>
-        <div class="feature"><div class="ico">🛎️</div><h3 data-i18n="pro.f2.t">Notifiche su misura</h3><p data-i18n="pro.f2.p">Scegli tu i pulsanti del promemoria e registri direttamente dalla notifica.</p></div>
-        <div class="feature"><div class="ico">🏷️</div><h3 data-i18n="pro.f3.t">Tag NFC</h3><p data-i18n="pro.f3.p">Scrivi una bevuta su un adesivo NFC, attaccalo alla borraccia e avvicina il telefono: fatto. Serve un telefono con NFC.</p></div>
-        <div class="feature"><div class="ico">❤️</div><h3 data-i18n="pro.f4.t">Health Connect</h3><p data-i18n="pro.f4.p">I tuoi allenamenti alzano da soli l'obiettivo del giorno, e le bevute possono arrivare alle altre app di salute che usi.</p></div>
-        <div class="feature"><div class="ico">⌚</div><h3 data-i18n="pro.f5.t">Orologio Wear OS</h3><p data-i18n="pro.f5.p">Registri una bevuta con un tocco dal riquadro, anche senza il telefono vicino, e vedi il progresso sul quadrante.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 13v8h8v-8h-8zM3 21h8v-8H3v8zM3 3v8h8V3H3zm13.66-1.31L11 7.34 16.66 13l5.66-5.66-5.66-5.65z"/></svg></div><h3 data-i18n="pro.f1.t">Widget con pulsanti</h3><p data-i18n="pro.f1.p">Fino a tre pulsanti sulla Home: ognuno registra la sua bevuta al volo.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.58,6.25l1.77,1.77L14.37,13H12.6v-1.77L17.58,6.25z M20.85,5.81l-1.06-1.06c-0.2-0.2-0.51-0.2-0.71,0l-0.85,0.85 l1.77,1.77l0.85-0.85C21.05,6.32,21.05,6,20.85,5.81z M18,12.2V17h2v2H4v-2h2v-7c0-2.79,1.91-5.14,4.5-5.8V3.5 C10.5,2.67,11.17,2,12,2s1.5,0.67,1.5,1.5v0.7c0.82,0.21,1.57,0.59,2.21,1.09L10.6,10.4V15h4.6L18,12.2z M10,20h4c0,1.1-0.9,2-2,2 S10,21.1,10,20z"/></svg></div><h3 data-i18n="pro.f2.t">Notifiche su misura</h3><p data-i18n="pro.f2.p">Scegli tu i pulsanti del promemoria e registri direttamente dalla notifica.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M8.46,14.45L7.1,13.83 c0.28-0.61,0.41-1.24,0.4-1.86c-0.01-0.63-0.14-1.24-0.4-1.8l1.36-0.63c0.35,0.75,0.53,1.56,0.54,2.4 C9.01,12.8,8.83,13.64,8.46,14.45z M11.53,16.01l-1.3-0.74c0.52-0.92,0.78-1.98,0.78-3.15c0-1.19-0.27-2.33-0.8-3.4l1.34-0.67 c0.64,1.28,0.96,2.65,0.96,4.07C12.51,13.55,12.18,14.86,11.53,16.01z M14.67,17.33l-1.35-0.66c0.78-1.6,1.18-3.18,1.18-4.69 c0-1.51-0.4-3.07-1.18-4.64l1.34-0.67C15.56,8.45,16,10.23,16,11.98C16,13.72,15.56,15.52,14.67,17.33z"/></svg></div><h3 data-i18n="pro.f3.t">Tag NFC</h3><p data-i18n="pro.f3.p">Scrivi una bevuta su un adesivo NFC, attaccalo alla borraccia e avvicina il telefono: fatto. Serve un telefono con NFC.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.86"><path d="M12.65,6.75L8.74,10.56A4.67,4.67 0 0 0 15.26,17.25L19.16,13.44A4.67,4.67 0 0 0 12.65,6.75Z"/><path d="M11.38,6.79A4.67,4.67 0 0 0 4.82,13.44L8.75,17.25"/></g><circle cx="15.85" cy="10.17" r="2.29"/></svg></div><h3 data-i18n="pro.f4.t">Health Connect</h3><p data-i18n="pro.f4.p">I tuoi allenamenti alzano da soli l'obiettivo del giorno, e le bevute possono arrivare alle altre app di salute che usi.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12c0-2.54-1.19-4.81-3.04-6.27L16 0H8l-.95 5.73C5.19 7.19 4 9.45 4 12s1.19 4.81 3.05 6.27L8 24h8l.96-5.73C18.81 16.81 20 14.54 20 12zM6 12c0-3.31 2.69-6 6-6s6 2.69 6 6-2.69 6-6 6-6-2.69-6-6z"/></svg></div><h3 data-i18n="pro.f5.t">Orologio Wear OS</h3><p data-i18n="pro.f5.p">Registri una bevuta con un tocco dal riquadro, anche senza il telefono vicino, e vedi il progresso sul quadrante.</p></div>
       </div>
       <p class="trial" data-i18n="pro.trial">Provalo gratis per 3 giorni, senza registrarti e senza carta di credito.</p>
     </div>
@@ -270,7 +273,7 @@
 
   <section class="privacy">
     <div class="wrap">
-      <div class="ico">🔒</div>
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
       <div>
         <h3 data-i18n="privacy.t">I tuoi dati restano sul telefono</h3>
         <p data-i18n="privacy.p">La privacy prima di tutto: non salviamo né vendiamo i tuoi dati personali. Escono solo la richiesta meteo, se la attivi, e statistiche d'uso anonime.</p>
