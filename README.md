@@ -38,9 +38,10 @@ helps you drink more water. Static pages served by GitHub Pages on the `whaledro
   with a mouse (scanning your own phone screen makes no sense). Regenerate it only if the store
   URL changes: `pip install segno`, then
   `segno.make(url, error='m').save('img/qr-play.svg', scale=10, border=2, dark='#0F2238', light='#FFFFFF')`.
-- `img/shots/<lang>/1..6.png`: the six store screenshots scaled to 540 px, shown in the language
-  picked by the switcher (1 welcome, 2 your day, 3 stats, 4 weather, 5 reminders, 6 third step
-  of the guided Drink flow). Source: `store_screenshots/` in the app repository.
+- `img/shots/<lang>/1..10.webp`: the gallery, 540 x 1080. 1-8 are the eight phone store screenshots
+  (`app/src/main/play/listings/<lang>/graphics/phone-screenshots/` in the app repository), 9-10 the
+  watch (tile and app) drawn in a round watch frame with the same background and caption style,
+  shown before the Pro image (8).
 - `.nojekyll`: tells Pages to serve the files as they are, without Jekyll.
 
 Publishing is a push to `main`: Pages rebuilds on its own within a minute.
